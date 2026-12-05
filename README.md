@@ -10,6 +10,8 @@
 
 Diffusion model(SD,Flux,Wan,...) inference in pure C/C++
 
+[中文文档](./README.zh.md)
+
 ***Note that this project is under active development. \
 API and command-line option may change frequently.***
 
@@ -229,7 +231,7 @@ These documents are experiment and measurement notes; they do not imply that eve
 
 ## Documentation
 
-Browse the [documentation index](./docs/README.md) or jump to a topic:
+Browse the [documentation index](./docs/README.md) or the [Chinese documentation index](./docs/README.zh.md), or jump to a topic:
 
 - [Getting started: build, Docker, CLI, and server](./docs/README.md#get-started)
 - [Models and components](./docs/models/README.md)
@@ -243,5 +245,7 @@ Browse the [documentation index](./docs/README.md) or jump to a topic:
 ## Contributors
 
 Thank you to all the people who have already contributed to stable-diffusion.cpp!
+
+This fork also thanks **xingguangcuican6666** for the CPU convolution and DiT profiling/optimization studies documented in the development notes.
 
 [![Contributors](https://contrib.rocks/image?repo=leejet/stable-diffusion.cpp)](https://github.com/leejet/stable-diffusion.cpp/graphs/contributors)
