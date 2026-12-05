@@ -209,6 +209,24 @@ Linux/macOS for all command-line options. See the
 If you want to improve performance or reduce VRAM/RAM usage, please refer to [performance guide](./docs/guides/performance.md).
 For runtime and parameter backend placement, see the [backend selection guide](./docs/guides/backend.md).
 
+### CPU optimization notes from this fork
+
+This fork carries an optional AVX2 CPU convolution path for the VAE decoder. It is enabled explicitly with `--conv-direct vae=on`; the automatic CPU route remains unchanged. The implementation uses a three-way mutually exclusive dispatcher:
+
+- Winograd `F(2x2, 3x3)` for suitable 3x3 convolutions;
+- an AVX2 6x16 implicit-GEMM path for other large convolutions;
+- native ggml convolution as the fallback.
+
+More details, measurements, and caveats are documented in [CPU conv2d optimization](./docs/development/cpu_conv2d_optimization.md).
+
+Additional DiT-side studies in this fork cover static LoRA merge plus Q5_K/Q4_K requantization, CPU profiling, REPACK experiments, FlashAttention probing, and a standalone FlashAttention prototype. See:
+
+- [DiT quantization and static LoRA merge](./docs/development/dit_quantization_lora_merge.md)
+- [DiT profiling, REPACK, and FlashAttention probes](./docs/development/dit_profiling_repack_flash_attn.md)
+- [DiT MUL_MAT gap check and FA prototype](./docs/development/dit_matmul_gap_and_fa_prototype.md)
+
+These documents are experiment and measurement notes; they do not imply that every prototype is enabled by default in the engine.
+
 ## Documentation
 
 Browse the [documentation index](./docs/README.md) or jump to a topic:
